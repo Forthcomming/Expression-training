@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "面试表达训练",
+    "slug": "interview-expression-trainer",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "expressiontrainer",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.expression.trainer",
+      "infoPlist": {
+        "NSMicrophoneUsageDescription": "用于录制你的面试练习回答，帮助生成表达反馈。"
+      }
+    },
+    "android": {
+      "package": "com.expression.trainer",
+      "permissions": [
+        "RECORD_AUDIO"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#eef6ff"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "用于录制你的面试练习回答，帮助生成表达反馈。",
+          "enableBackgroundRecording": false
+        }
+      ],
+      "expo-status-bar",
+      "expo-asset"
+    ]
+  }
+}

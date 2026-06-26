@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>面试表达训练</title>
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="表达训练">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-mark">表</div>
+        <div>
+          <h1>面试表达训练</h1>
+          <p>移动端 AI 面试口才训练 App</p>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="today" type="button">
+          <span class="nav-icon">今</span>
+          今日训练
+        </button>
+        <button class="nav-item" data-view="library" type="button">
+          <span class="nav-icon">题</span>
+          高频题库
+        </button>
+        <button class="nav-item" data-view="records" type="button">
+          <span class="nav-icon">记</span>
+          训练记录
+        </button>
+        <button class="nav-item" data-view="answers" type="button">
+          <span class="nav-icon">答</span>
+          个人答案库
+        </button>
+        <button class="nav-item" data-view="report" type="button">
+          <span class="nav-icon">报</span>
+          能力报告
+        </button>
+      </nav>
+
+      <div class="sidebar-panel">
+        <span class="eyebrow">今日目标</span>
+        <strong>20 分钟完成 3-5 题</strong>
+        <p>先说结论，再给结构、案例和数据。</p>
+        <button class="install-button hidden" id="install-app" type="button">安装 App</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="view active" id="view-today" aria-labelledby="today-title">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">Daily practice</span>
+            <h2 id="today-title">今日训练</h2>
+            <p>系统已为你组合不同能力维度的题目，先完成一轮，再打磨标准答案。</p>
+          </div>
+          <div class="mode-switch" aria-label="训练数量">
+            <button class="segmented active" data-daily-size="5" type="button">5 题标准</button>
+            <button class="segmented" data-daily-size="3" type="button">3 题轻量</button>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <span>今日进度</span>
+            <strong id="today-progress">0/5</strong>
+          </div>
+          <div class="metric">
+            <span>连续训练</span>
+            <strong id="streak-days">0 天</strong>
+          </div>
+          <div class="metric">
+            <span>平均得分</span>
+            <strong id="average-score">--</strong>
+          </div>
+          <div class="metric">
+            <span>最近薄弱项</span>
+            <strong id="weakness-label">待训练</strong>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <section class="training-panel" aria-label="单题训练区">
+            <div class="question-toolbar">
+              <div>
+                <span class="pill" id="question-category">自我介绍</span>
+                <span class="pill neutral" id="question-difficulty">基础</span>
+              </div>
+              <div class="timer" id="timer">03:00</div>
+            </div>
+
+            <h3 id="question-title">请用 1 分钟介绍自己，并突出 AI 产品相关优势</h3>
+
+            <div class="tag-row" id="question-tags"></div>
+
+            <div class="framework-box">
+              <div>
+                <span class="eyebrow">推荐框架</span>
+                <strong id="framework-name">PREP</strong>
+              </div>
+              <p id="framework-guide">Point 结论先行 → Reason 给出原因 → Example 用项目/数据证明 → Point 回扣岗位匹配。</p>
+            </div>
+
+            <div class="training-controls">
+              <label class="toggle-line">
+                <input type="checkbox" id="timed-toggle" checked>
+                <span>限时训练</span>
+              </label>
+              <label class="toggle-line">
+                <input type="checkbox" id="structured-toggle">
+                <span>结构化输入</span>
+              </label>
+            </div>
+
+            <div class="voice-card">
+              <div>
+                <span class="eyebrow">Voice answer</span>
+                <strong>语音作答</strong>
+                <p id="voice-status">点击录音后直接开口回答，支持的浏览器会自动转写到文本框。</p>
+              </div>
+              <div class="voice-actions">
+                <button class="record-button" id="record-toggle" type="button" title="开始或停止录音">录音</button>
+                <button class="icon-button" id="clear-voice" type="button" title="清空回答">×</button>
+              </div>
+            </div>
+
+            <div id="free-answer-wrap">
+              <label class="field-label" for="answer-input">你的回答</label>
+              <textarea id="answer-input" rows="10" placeholder="先给结论，再展开背景、行动和结果。可以直接输入草稿，提交后会生成结构化反馈。"></textarea>
+            </div>
+
+            <div class="structured-input hidden" id="structured-input">
+              <label>
+                <span>结论</span>
+                <textarea data-part="结论" rows="2"></textarea>
+              </label>
+              <label>
+                <span>背景 / 情境</span>
+                <textarea data-part="背景" rows="2"></textarea>
+              </label>
+              <label>
+                <span>行动 / 分析</span>
+                <textarea data-part="行动" rows="3"></textarea>
+              </label>
+              <label>
+                <span>结果 / 数据</span>
+                <textarea data-part="结果" rows="2"></textarea>
+              </label>
+              <label>
+                <span>复盘 / 延展</span>
+                <textarea data-part="复盘" rows="2"></textarea>
+              </label>
+            </div>
+
+            <div class="action-row">
+              <button class="primary-button" id="submit-answer" type="button">提交并获取反馈</button>
+              <button class="secondary-button" id="next-question" type="button">换一题</button>
+              <button class="ghost-button" id="save-draft" type="button">保存草稿</button>
+            </div>
+          </section>
+
+          <aside class="feedback-panel" aria-label="反馈区">
+            <div class="feedback-empty" id="feedback-empty">
+              <span class="eyebrow">AI feedback</span>
+              <h3>提交后查看即时反馈</h3>
+              <p>反馈会覆盖结论先行、结构清晰、逻辑完整、量化支撑、岗位匹配和表达精炼。</p>
+            </div>
+
+            <div class="feedback-content hidden" id="feedback-content">
+              <div class="score-head">
+                <div>
+                  <span class="eyebrow">本题得分</span>
+                  <strong id="score-total">0</strong>
+                </div>
+                <p id="diagnosis"></p>
+              </div>
+
+              <div class="score-bars" id="score-bars"></div>
+
+              <div class="feedback-section">
+                <h4>主要问题</h4>
+                <ul id="issue-list"></ul>
+              </div>
+              <div class="feedback-section">
+                <h4>优化建议</h4>
+                <ul id="suggestion-list"></ul>
+              </div>
+              <div class="feedback-section">
+                <h4>优化后的参考答案</h4>
+                <p id="optimized-answer"></p>
+              </div>
+              <div class="feedback-section">
+                <h4>可追问问题</h4>
+                <ul id="followup-list"></ul>
+              </div>
+
+              <div class="action-row compact">
+                <button class="primary-button" id="save-answer" type="button">保存到答案库</button>
+                <button class="secondary-button" id="retry-question" type="button">再练一次</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="section-band" aria-labelledby="daily-list-title">
+          <div class="section-title">
+            <div>
+              <span class="eyebrow">Task list</span>
+              <h3 id="daily-list-title">今日推荐题</h3>
+            </div>
+            <span id="daily-summary">覆盖 5 个能力标签</span>
+          </div>
+          <div class="question-list" id="daily-question-list"></div>
+        </section>
+      </section>
+
+      <section class="view" id="view-library" aria-labelledby="library-title">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">Question bank</span>
+            <h2 id="library-title">高频题库</h2>
+            <p>围绕 AI 产品经理真实面试场景训练，支持按分类、难度和能力标签筛选。</p>
+          </div>
+        </div>
+
+        <div class="filters">
+          <label>
+            <span>分类</span>
+            <select id="filter-category"></select>
+          </label>
+          <label>
+            <span>难度</span>
+            <select id="filter-difficulty"></select>
+          </label>
+          <label>
+            <span>能力标签</span>
+            <select id="filter-tag"></select>
+          </label>
+        </div>
+
+        <div class="question-list library-list" id="library-list"></div>
+      </section>
+
+      <section class="view" id="view-records" aria-labelledby="records-title">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">History</span>
+            <h2 id="records-title">训练记录</h2>
+            <p>查看历史回答、得分变化和高频问题标签。</p>
+          </div>
+        </div>
+        <div class="record-layout">
+          <div class="section-band">
+            <div class="section-title">
+              <h3>最近 14 天</h3>
+              <span>训练热力</span>
+            </div>
+            <div class="heatmap" id="heatmap"></div>
+          </div>
+          <div class="section-band">
+            <div class="section-title">
+              <h3>得分趋势</h3>
+              <span>最近 7 次</span>
+            </div>
+            <div class="trend" id="score-trend"></div>
+          </div>
+        </div>
+        <div class="section-band">
+          <div class="section-title">
+            <h3>历史回答</h3>
+            <span id="record-count">0 条</span>
+          </div>
+          <div class="record-list" id="record-list"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-answers" aria-labelledby="answers-title">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">Answer library</span>
+            <h2 id="answers-title">个人答案库</h2>
+            <p>沉淀可复用的标准答案，面试前快速复习。</p>
+          </div>
+        </div>
+        <div class="answer-list" id="answer-list"></div>
+      </section>
+
+      <section class="view" id="view-report" aria-labelledby="report-title">
+        <div class="page-header">
+          <div>
+            <span class="eyebrow">Ability report</span>
+            <h2 id="report-title">能力报告</h2>
+            <p>根据训练记录汇总优势、短板和下一步训练方向。</p>
+          </div>
+        </div>
+        <div class="report-grid" id="report-grid"></div>
+        <div class="section-band">
+          <div class="section-title">
+            <h3>推荐下一步</h3>
+            <span>自动生成</span>
+          </div>
+          <p class="recommendation" id="recommendation">先完成一次训练，系统会根据你的得分生成建议。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "面试表达训练",
+  "short_name": "表达训练",
+  "description": "面向 AI 产品经理求职者的移动端面试表达训练 App。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f1ec",
+  "theme_color": "#0f766e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

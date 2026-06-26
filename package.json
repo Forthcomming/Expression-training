@@ -1,0 +1,39 @@
+{
+  "name": "interview-expression-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo/AppEntry",
+  "scripts": {
+    "start": "expo start",
+    "ios": "expo start --ios",
+    "android": "expo start --android",
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "feedback:server": "node server/deepseek-feedback-server.js",
+    "codegraph:init": "codegraph init .",
+    "codegraph:sync": "codegraph sync .",
+    "codegraph:status": "codegraph status ."
+  },
+  "dependencies": {
+    "@expo/metro-runtime": "~56.0.15",
+    "@react-native-async-storage/async-storage": "^2.2.0",
+    "babel-preset-expo": "~56.0.0",
+    "expo": "~56.0.12",
+    "expo-asset": "~56.0.17",
+    "expo-audio": "~56.0.12",
+    "expo-linear-gradient": "^56.0.4",
+    "expo-status-bar": "~56.0.4",
+    "lucide-react-native": "^1.21.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-native": "0.85.3",
+    "react-native-svg": "15.15.4",
+    "react-native-web": "^0.21.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.25.2",
+    "@colbymchenry/codegraph": "^1.0.1",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~56.0.4"
+  }
+}
